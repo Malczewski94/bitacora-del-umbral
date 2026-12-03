@@ -9,7 +9,7 @@ from django.utils.text import slugify
 class Post(models.Model):
     class Category(models.TextChoices):
         ROLEPLAY = "rol", "Juegos de rol"
-        TECHNOLOGY = "tecnologia", "Tecnología"
+        ADVENTURES = "aventuras", "Aventuras"
         RESOURCES = "recursos", "Recursos de mesa"
 
     title = models.CharField("Título", max_length=180)

@@ -1,6 +1,6 @@
 # Bitácora del Umbral
 
-Desarrollo un blog sobre **juegos de rol y la aplicación de tecnología para preparar, organizar y mejorar mis partidas**, como proyecto final de Python y Django. Comparto consejos de dirección, recursos de mesa y formas de usar herramientas digitales en mis campañas. Implemento todas las operaciones de publicaciones desde la interfaz web, además del panel administrativo.
+Desarrollo un blog sobre **juegos de rol**, como proyecto final de Python y Django. Comparto consejos de dirección, recursos de mesa y experiencias de mis campañas. Implemento todas las operaciones de publicaciones desde la interfaz web, además del panel administrativo.
 
 ## Qué implementé
 
@@ -112,15 +112,9 @@ python manage.py seed_demo --username mi_usuario
 
 El comando genera dos publicaciones con imágenes PNG originales de ejemplo y una sin imagen. Puede repetirse sin duplicar las entradas existentes ni sobrescribir sus cambios. No crea usuarios ni contraseñas. Si se elimina una entrada de ejemplo, se puede regenerar ejecutando el comando de nuevo.
 
-Los artículos incluyen una guía práctica de preparación de sesiones, un tutorial de Python y una lista de preparación de partidas. El script está disponible en [`examples/indice_campana.py`](examples/indice_campana.py) y el recurso de mesa en [`examples/plantilla_sesion.md`](examples/plantilla_sesion.md).
+Los artículos incluyen una guía de preparación de sesiones, una aventura en una estación abandonada y una lista de preparación de partidas. El recurso de mesa está disponible en [`examples/plantilla_sesion.md`](examples/plantilla_sesion.md).
 
-Para generar un índice de notas Markdown, crear una carpeta llamada `mi-campana`, agregar las notas y ejecutar:
-
-```bash
-python examples/indice_campana.py mi-campana
-```
-
-Agregar `--actualizar` solo para reemplazar un índice anterior. El script no modifica las notas originales.
+Al actualizar una instalación anterior, ejecutar `python manage.py migrate`: las publicaciones de la categoría anterior pasan a **Aventuras** sin perder su contenido ni sus enlaces. Las entradas ya existentes se conservan y pueden editarse desde la web; los ejemplos nuevos se generan con `seed_demo`.
 
 ### Recorrido de comprobación manual
 
@@ -167,8 +161,8 @@ GitHub Actions ejecuta los controles y las pruebas con Python 3.12 y 3.13 en cad
 | `posts/` | Modelo Post, formularios, vistas, admin, pruebas y migraciones |
 | `posts/management/commands/seed_demo.py` | Mi generación opcional de entradas de ejemplo |
 | `core/` | Mi limpieza de imágenes después del commit y sus pruebas transaccionales |
-| `examples/` | Mi script de índice de campaña y mi plantilla de sesión |
-| `posts/data/demo_posts.json` | Mis artículos de ejemplo sobre rol y tecnología aplicada |
+| `examples/` | Mi plantilla de preparación de sesiones |
+| `posts/data/demo_posts.json` | Mis artículos de ejemplo sobre juegos de rol |
 | `accounts/` | Registro, perfiles, avatar, pruebas y migraciones |
 | `templates/` | Mi plantilla base, páginas y componentes reutilizables |
 | `static/` | Mis estilos y mi favicon |

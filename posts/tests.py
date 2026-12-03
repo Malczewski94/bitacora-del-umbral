@@ -68,7 +68,7 @@ class PostTests(TestCase):
             {
                 "title": "Nueva entrada",
                 "content": "Mi contenido",
-                "category": "tecnologia",
+                "category": "aventuras",
                 "image": uploaded_image(),
                 "author": self.other.pk,
             },
@@ -157,16 +157,17 @@ class PostTests(TestCase):
     def test_category_filter_pagination_and_invalid_page(self):
         for index in range(8):
             Post.objects.create(
-                title=f"Tecnología {index}",
-                content="Python",
-                category="tecnologia",
+                title=f"Aventura {index}",
+                content="Exploracion",
+                category="aventuras",
                 author=self.author,
             )
         response = self.client.get(
-            reverse("posts:list"), {"categoria": "tecnologia", "q": "Python", "page": 2}
+            reverse("posts:list"),
+            {"categoria": "aventuras", "q": "Exploracion", "page": 2},
         )
         self.assertEqual(len(response.context["page_obj"]), 2)
-        self.assertContains(response, "q=Python&amp;categoria=tecnologia")
+        self.assertContains(response, "q=Exploracion&amp;categoria=aventuras")
         self.assertEqual(
             self.client.get(reverse("posts:list"), {"page": "invalid"}).status_code, 200
         )
