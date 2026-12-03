@@ -143,7 +143,7 @@ python manage.py makemigrations --check --dry-run
 python manage.py test --verbosity 2
 ```
 
-Incluyo 20 pruebas automáticas. Verifico lectura anónima, CRUD, carga/reemplazo/eliminación de imágenes, formularios inválidos, autoría, CSRF, escape de HTML, slugs únicos, registro, login/logout, redirecciones, perfil/avatar, cambio de contraseña, búsqueda, filtros, paginación y datos de ejemplo. Uso contraseñas ficticias exclusivamente dentro de las bases temporales de prueba; no corresponden a ninguna cuenta real.
+Incluyo 24 pruebas automáticas. Verifico lectura anónima, CRUD, carga/reemplazo/eliminación de imágenes, formularios inválidos y envíos vacíos, límites de tamaño y formato en imágenes y avatares, autoría, CSRF, escape de HTML, slugs únicos, registro, login/logout, redirecciones, perfil/avatar, cambio de contraseña, búsqueda, filtros, paginación y datos de ejemplo. Uso contraseñas ficticias exclusivamente dentro de las bases temporales de prueba; no corresponden a ninguna cuenta real.
 
 Configuro GitHub Actions para ejecutar los controles y las pruebas con Python 3.12 y 3.13 en cada push o pull request.
 
@@ -190,8 +190,8 @@ El 3 de diciembre de 2026 comprobé mi proyecto con Python 3.12.16 y las depende
 
 - Instalé las dependencias en un entorno virtual nuevo desde una copia limpia del repositorio.
 - Generé `.env`, apliqué todas las migraciones y comprobé que no quedan cambios de modelos sin migración.
-- Ejecuté las 20 pruebas automáticas y obtuve un resultado satisfactorio.
+- Ejecuté las 24 pruebas automáticas y obtuve un resultado satisfactorio.
 - Inicié `runserver` y comprobé respuestas HTTP 200 para la portada, mi CSS, el favicon y las dos imágenes de ejemplo.
 - Revisé que mi historial no incluya `.env`, la base SQLite, imágenes cargadas, entornos virtuales ni cachés de Python.
 
-Dejo la ejecución con Python 3.13 cubierta por la configuración de GitHub Actions; mi validación local corresponde a Python 3.12.
+Ejecuto mis comprobaciones de GitHub Actions con Python 3.12 y 3.13; mi validación local corresponde a Python 3.12.

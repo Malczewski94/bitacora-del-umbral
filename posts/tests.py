@@ -135,3 +135,38 @@ class PostTests(TestCase):
         response = self.client.get("/una-pagina-inexistente/")
         self.assertEqual(response.status_code, 404)
         self.assertContains(response, "No encontré esta página", status_code=404)
+
+    def test_empty_post_payload_shows_errors_without_changing_posts(self):
+        self.client.force_login(self.author)
+        for url in [reverse("posts:create"), reverse("posts:update", args=[self.post.slug])]:
+            with self.subTest(url=url):
+                response = self.client.post(url, {})
+                self.assertEqual(response.status_code, 200)
+                self.assertTrue(response.context["form"].is_bound)
+                self.assertIn("title", response.context["form"].errors)
+                self.assertIn("content", response.context["form"].errors)
+        self.post.refresh_from_db()
+        self.assertEqual(self.post.title, "Mi aventura")
+        self.assertEqual(Post.objects.count(), 1)
+
+    def test_upload_limits_apply_to_posts_and_avatars(self):
+        self.client.force_login(self.author)
+        bitmap = BytesIO()
+        Image.new("RGB", (16, 16), "blue").save(bitmap, format="BMP")
+        cases = [
+            ("grande.png", uploaded_image().read() + b"0" * (5 * 1024 * 1024), "image/png", "5 MB"),
+            ("imagen.bmp", bitmap.getvalue(), "image/bmp", "JPG, PNG, WebP o GIF"),
+        ]
+        for filename, content, mime, error in cases:
+            with self.subTest(filename=filename):
+                response = self.client.post(reverse("posts:create"), {
+                    "title": "Prueba", "content": "Mi contenido", "category": "rol",
+                    "image": SimpleUploadedFile(filename, content, content_type=mime),
+                })
+                self.assertIn(error, response.context["form"].errors["image"][0])
+                response = self.client.post(reverse("accounts:profile_edit"), {
+                    "bio": "Mi perfil", "avatar": SimpleUploadedFile(filename, content, content_type=mime),
+                })
+                self.assertIn(error, response.context["profile_form"].errors["avatar"][0])
+        self.assertEqual(Post.objects.count(), 1)
+        self.assertFalse(self.author.profile.avatar)

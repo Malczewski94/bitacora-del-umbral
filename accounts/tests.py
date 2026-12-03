@@ -83,3 +83,28 @@ class AccountTests(TestCase):
         client.force_login(self.user)
         self.assertEqual(client.post(reverse("accounts:logout")).status_code, 403)
         self.assertIn("_auth_user_id", client.session)
+
+    def test_empty_registration_shows_required_field_errors(self):
+        response = self.client.post(reverse("accounts:register"), {})
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(response.context["form"].is_bound)
+        for field in ["username", "password1", "password2"]:
+            self.assertIn(field, response.context["form"].errors)
+        self.assertEqual(get_user_model().objects.count(), 1)
+        self.assertNotIn("_auth_user_id", self.client.session)
+
+    def test_empty_profile_payload_clears_optional_text_and_keeps_avatar(self):
+        self.user.first_name = "Nombre"
+        self.user.last_name = "Apellido"
+        self.user.save()
+        profile = Profile.objects.create(user=self.user, bio="Mi biografía", avatar=uploaded_image())
+        image_name = profile.avatar.name
+        self.client.force_login(self.user)
+        response = self.client.post(reverse("accounts:profile_edit"), {})
+        self.assertRedirects(response, reverse("accounts:profile"))
+        self.user.refresh_from_db()
+        profile.refresh_from_db()
+        self.assertEqual(self.user.first_name, "")
+        self.assertEqual(self.user.last_name, "")
+        self.assertEqual(profile.bio, "")
+        self.assertEqual(profile.avatar.name, image_name)

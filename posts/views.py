@@ -20,7 +20,7 @@ def post_list(request):
     page = Paginator(posts, 6).get_page(request.GET.get("page"))
     return render(request, "posts/list.html", {
         "page_obj": page, "query": query, "category": category,
-        "categories": Post.Category.choices, "total": Post.objects.count(),
+        "categories": Post.Category.choices,
     })
 
 
@@ -31,7 +31,10 @@ def post_detail(request, slug):
 
 @login_required
 def post_create(request):
-    form = PostForm(request.POST or None, request.FILES or None)
+    form = PostForm(
+        data=request.POST if request.method == "POST" else None,
+        files=request.FILES if request.method == "POST" else None,
+    )
     if request.method == "POST" and form.is_valid():
         post = form.save(commit=False)
         post.author = request.user
@@ -44,7 +47,11 @@ def post_create(request):
 @login_required
 def post_update(request, slug):
     post = get_object_or_404(Post, slug=slug, author=request.user)
-    form = PostForm(request.POST or None, request.FILES or None, instance=post)
+    form = PostForm(
+        data=request.POST if request.method == "POST" else None,
+        files=request.FILES if request.method == "POST" else None,
+        instance=post,
+    )
     if request.method == "POST" and form.is_valid():
         form.save()
         messages.success(request, "Guardé los cambios de mi publicación.")
