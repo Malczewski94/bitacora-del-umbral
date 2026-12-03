@@ -15,22 +15,55 @@ class Migration(migrations.Migration):
 
     operations = [
         migrations.CreateModel(
-            name='Post',
+            name="Post",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('title', models.CharField(max_length=180, verbose_name='Título')),
-                ('slug', models.SlugField(editable=False, max_length=200, unique=True)),
-                ('content', models.TextField(verbose_name='Contenido')),
-                ('category', models.CharField(choices=[('rol', 'Juegos de rol'), ('tecnologia', 'Tecnología'), ('recursos', 'Recursos de mesa')], default='rol', max_length=20, verbose_name='Categoría')),
-                ('image', models.ImageField(blank=True, upload_to='posts/%Y/%m/', verbose_name='Imagen')),
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('author', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='posts', to=settings.AUTH_USER_MODEL, verbose_name='Autor')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("title", models.CharField(max_length=180, verbose_name="Título")),
+                ("slug", models.SlugField(editable=False, max_length=200, unique=True)),
+                ("content", models.TextField(verbose_name="Contenido")),
+                (
+                    "category",
+                    models.CharField(
+                        choices=[
+                            ("rol", "Juegos de rol"),
+                            ("tecnologia", "Tecnología"),
+                            ("recursos", "Recursos de mesa"),
+                        ],
+                        default="rol",
+                        max_length=20,
+                        verbose_name="Categoría",
+                    ),
+                ),
+                (
+                    "image",
+                    models.ImageField(
+                        blank=True, upload_to="posts/%Y/%m/", verbose_name="Imagen"
+                    ),
+                ),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                (
+                    "author",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="posts",
+                        to=settings.AUTH_USER_MODEL,
+                        verbose_name="Autor",
+                    ),
+                ),
             ],
             options={
-                'verbose_name': 'publicación',
-                'verbose_name_plural': 'publicaciones',
-                'ordering': ['-created_at', '-pk'],
+                "verbose_name": "publicación",
+                "verbose_name_plural": "publicaciones",
+                "ordering": ["-created_at", "-pk"],
             },
         ),
     ]

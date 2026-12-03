@@ -985,3 +985,17 @@ footer {
 }
 
 
+
+.profile-header > div, .card-bottom > span {
+    min-width:0;
+    overflow-wrap:anywhere
+}
+
+.card-body h3, .article-meta, .form-page h1 {
+    overflow-wrap:anywhere
+}
+
+.prose a {
+    color:var(--accent);
+    text-decoration:underline
+}

@@ -1,4 +1,5 @@
 """Genero mi configuración local sin sobrescribir un archivo existente."""
+
 from pathlib import Path
 import secrets
 

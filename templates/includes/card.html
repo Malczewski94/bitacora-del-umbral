@@ -1,5 +1,14 @@
 <article class="post-card">
-    <a class="card-image" href="{{ post.get_absolute_url }}" tabindex="-1" aria-hidden="true"> {% if post.image %}<img src="{{ post.image.url }}" alt="" loading="lazy">{% else %}<div class="cover cover-{{ post.category }}"><span>◈</span><small>BITÁCORA / {{ post.get_category_display|upper }}</small></div>{% endif %} </a>
+    <a class="card-image" href="{{ post.get_absolute_url }}" tabindex="-1" aria-hidden="true">
+        {% if post.image %}
+            <img src="{{ post.image.url }}" alt="" loading="lazy">
+        {% else %}
+            <div class="cover cover-{{ post.category }}">
+                <span>◈</span>
+                <small>BITÁCORA / {{ post.get_category_display|upper }}</small>
+            </div>
+        {% endif %}
+    </a>
     <div class="card-body">
         <div class="eyebrow">
             {{ post.get_category_display }}

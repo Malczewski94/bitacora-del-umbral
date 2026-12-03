@@ -8,6 +8,7 @@ from .models import Profile
 
 
 def register(request):
+    """Creo usuario y perfil en una transacción antes de iniciar la sesión."""
     if request.user.is_authenticated:
         return redirect("accounts:profile")
     form = RegisterForm(request.POST if request.method == "POST" else None)
@@ -23,14 +24,25 @@ def register(request):
 
 @login_required
 def profile(request):
+    """Recupero el perfil propio y sus publicaciones, incluyendo usuarios creados por admin."""
     profile, _ = Profile.objects.get_or_create(user=request.user)
-    return render(request, "accounts/profile.html", {"profile": profile, "posts": request.user.posts.all()})
+    return render(
+        request,
+        "accounts/profile.html",
+        {
+            "profile": profile,
+            "posts": request.user.posts.select_related("author").all(),
+        },
+    )
 
 
 @login_required
 def profile_edit(request):
+    """Valido ambos formularios antes de persistir usuario y perfil de forma atómica."""
     profile, _ = Profile.objects.get_or_create(user=request.user)
-    user_form = UserEditForm(request.POST if request.method == "POST" else None, instance=request.user)
+    user_form = UserEditForm(
+        request.POST if request.method == "POST" else None, instance=request.user
+    )
     profile_form = ProfileForm(
         data=request.POST if request.method == "POST" else None,
         files=request.FILES if request.method == "POST" else None,
@@ -45,4 +57,8 @@ def profile_edit(request):
                 profile_form.save()
             messages.success(request, "Actualicé mi perfil.")
             return redirect("accounts:profile")
-    return render(request, "accounts/profile_edit.html", {"user_form": user_form, "profile_form": profile_form})
+    return render(
+        request,
+        "accounts/profile_edit.html",
+        {"user_form": user_form, "profile_form": profile_form},
+    )

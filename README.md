@@ -112,6 +112,10 @@ python manage.py seed_demo --username mi_usuario
 
 Genero dos publicaciones con imágenes PNG originales de ejemplo y una sin imagen. Puedo repetir el comando sin duplicar las entradas existentes. No creo usuarios ni contraseñas con este comando. Si elimino una entrada de ejemplo, puedo regenerarla al ejecutarlo de nuevo.
 
+Incluyo una guía práctica de preparación de sesiones, un tutorial de Python y una lista de preparación de partidas. Mantengo el script ejecutable en [`examples/indice_campana.py`](examples/indice_campana.py) y mi recurso de mesa en [`examples/plantilla_sesion.md`](examples/plantilla_sesion.md). El comando conserva las entradas existentes; no sobrescribo cambios que haya hecho desde el blog.
+
+Para generar un índice de mis notas Markdown, ejecuto `python examples/indice_campana.py mi-campana`. Creo primero esa carpeta con mis notas; uso `--actualizar` solo si quiero reemplazar un índice anterior. No modifico las notas originales.
+
 Sigo este recorrido de comprobación:
 
 1. Sin iniciar sesión, abro el listado y el detalle de una publicación.
@@ -143,7 +147,7 @@ python manage.py makemigrations --check --dry-run
 python manage.py test --verbosity 2
 ```
 
-Incluyo 24 pruebas automáticas. Verifico lectura anónima, CRUD, carga/reemplazo/eliminación de imágenes, formularios inválidos y envíos vacíos, límites de tamaño y formato en imágenes y avatares, autoría, CSRF, escape de HTML, slugs únicos, registro, login/logout, redirecciones, perfil/avatar, cambio de contraseña, búsqueda, filtros, paginación y datos de ejemplo. Uso contraseñas ficticias exclusivamente dentro de las bases temporales de prueba; no corresponden a ninguna cuenta real.
+Incluyo 35 pruebas automáticas. Verifico lectura anónima, CRUD, carga/reemplazo/eliminación de imágenes, formularios inválidos y envíos vacíos, límites de tamaño y formato en imágenes y avatares, autoría, CSRF, escape de HTML, slugs únicos, registro, login/logout, redirecciones, perfil/avatar, cambio de contraseña, búsqueda, filtros, paginación y datos de ejemplo. Incluyo casos transaccionales de limpieza: reemplazo, eliminación, rollback, referencias compartidas, borrado en cascada y fallos de almacenamiento. Uso contraseñas ficticias exclusivamente dentro de las bases temporales de prueba; no corresponden a ninguna cuenta real.
 
 Configuro GitHub Actions para ejecutar los controles y las pruebas con Python 3.12 y 3.13 en cada push o pull request.
 
@@ -154,6 +158,9 @@ Configuro GitHub Actions para ejecutar los controles y las pruebas con Python 3.
 | `config/` | Configuración, URLs principales y entradas WSGI/ASGI |
 | `posts/` | Modelo Post, formularios, vistas, admin, pruebas y migraciones |
 | `posts/management/commands/seed_demo.py` | Mi generación opcional de entradas de ejemplo |
+| `core/` | Mi limpieza de imágenes después del commit y sus pruebas transaccionales |
+| `examples/` | Mi script de índice de campaña y mi plantilla de sesión |
+| `posts/data/demo_posts.json` | Mis artículos de ejemplo sobre rol y tecnología aplicada |
 | `accounts/` | Registro, perfiles, avatar, pruebas y migraciones |
 | `templates/` | Mi plantilla base, páginas y componentes reutilizables |
 | `static/` | Mis estilos y mi favicon |
@@ -171,7 +178,7 @@ Configuro GitHub Actions para ejecutar los controles y las pruebas con Python 3.
 - Configuro `STATIC_URL`, `STATIC_ROOT`, `MEDIA_URL` y `MEDIA_ROOT`. Sirvo media durante el desarrollo cuando `DEBUG=True`.
 - Dejo el contenido como texto y uso el escape de Django para evitar ejecutar HTML enviado en publicaciones.
 - No incluyo recuperación de contraseña por correo ni servicios externos: puedo cambiar mi contraseña desde una sesión iniciada.
-- Al quitar una imagen o eliminar una entrada, dejo de mostrarla; no implemento limpieza automática de los archivos antiguos de `media/`.
+- Al reemplazar o quitar una imagen o avatar, o eliminar su registro, elimino el archivo anterior después de confirmar la transacción. Conservo archivos todavía referenciados por otra publicación o perfil. Si falla el almacenamiento, registro el error sin revertir el cambio de datos. No hago un barrido de archivos huérfanos históricos; una carga nueva seguida de un rollback puede requerir limpieza posterior.
 - Preparo esta entrega para ejecución local. Para publicarla en un servidor, configuraría HTTPS, `DEBUG=False`, hosts concretos, almacenamiento de media y un servidor WSGI/ASGI de producción.
 
 ## Mi historial de trabajo
@@ -190,8 +197,10 @@ El 3 de diciembre de 2026 comprobé mi proyecto con Python 3.12.16 y las depende
 
 - Instalé las dependencias en un entorno virtual nuevo desde una copia limpia del repositorio.
 - Generé `.env`, apliqué todas las migraciones y comprobé que no quedan cambios de modelos sin migración.
-- Ejecuté las 24 pruebas automáticas y obtuve un resultado satisfactorio.
+- Ejecuté las 35 pruebas automáticas y obtuve un resultado satisfactorio.
 - Inicié `runserver` y comprobé respuestas HTTP 200 para la portada, mi CSS, el favicon y las dos imágenes de ejemplo.
 - Revisé que mi historial no incluya `.env`, la base SQLite, imágenes cargadas, entornos virtuales ni cachés de Python.
 
 Ejecuto mis comprobaciones de GitHub Actions con Python 3.12 y 3.13; mi validación local corresponde a Python 3.12.
+
+En esta revisión no pude completar la inspección visual en escritorio y móvil: el navegador disponible no permite abrir los archivos locales. No incluyo capturas ni presento esa comprobación como realizada.

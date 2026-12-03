@@ -16,7 +16,7 @@
             <img class="article-cover" src="{{ post.image.url }}" alt="Imagen de {{ post.title }}">
         {% endif %}
         <div class="prose">
-            {{ post.content|linebreaks }}
+            {{ post.content|urlize|linebreaks }}
         </div>
         {% if user == post.author %}
             <div class="actions">

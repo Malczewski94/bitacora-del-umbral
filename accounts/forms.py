@@ -22,7 +22,10 @@ class ProfileForm(forms.ModelForm):
         model = Profile
         fields = ["bio", "avatar"]
         widgets = {"bio": forms.Textarea(attrs={"rows": 4})}
-        help_texts = {"avatar": "Puedo subir una imagen JPG, PNG, WebP o GIF de hasta 5 MB."}
+        help_texts = {
+            "avatar": "Puedo subir una imagen JPG, PNG, WebP o GIF de hasta 5 MB."
+        }
 
     def clean_avatar(self):
+        """Reutilizo las restricciones de imagen para mantener consistente la carga de avatares."""
         return validate_image(self.cleaned_data.get("avatar"))
