@@ -31,115 +31,123 @@ Desarrollo un blog sobre **juegos de rol y la aplicación de tecnología para pr
 
 Fijo las versiones exactas de mis dependencias en `requirements.txt`, generado con `python -m pip freeze` desde mi entorno virtual del proyecto.
 
-## Cómo instalo y ejecuto mi proyecto
+## Instalación y ejecución
 
-### 1. Obtengo el código
+### 1. Obtener el código
 
-Necesito Git y Python 3.12 o 3.13 instalados. Clono mi repositorio y entro a la carpeta:
+Se requiere Git y Python 3.12 o 3.13. Clonar el repositorio y entrar en la carpeta del proyecto:
 
 ```bash
 git clone https://github.com/Malczewski94/bitacora-del-umbral.git
 cd bitacora-del-umbral
 ```
 
-### 2. Creo y activo mi entorno virtual
+### 2. Crear y activar el entorno virtual
 
-En **Windows PowerShell** ejecuto:
+En **Windows PowerShell**:
 
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
-Si uso Python 3.13, reemplazo `-3.12` por `-3.13`. Si mi política de PowerShell impide activar el entorno, puedo usar CMD con `.venv\Scripts\activate.bat` o reemplazar `python` por `.\.venv\Scripts\python.exe` en los comandos siguientes, sin cambiar la política del sistema.
+Con Python 3.13, reemplazar `-3.12` por `-3.13`. Si la política de PowerShell impide activar el entorno, se puede usar CMD con `.venv\Scripts\activate.bat` o reemplazar `python` por `.\.venv\Scripts\python.exe` en los comandos siguientes, sin cambiar la política del sistema.
 
-En **Linux o macOS** ejecuto:
+En **Linux o macOS**:
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-### 3. Instalo mis dependencias
+### 3. Instalar las dependencias
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-### 4. Preparo mi configuración local
+### 4. Preparar la configuración local
 
 ```bash
 python scripts/configure_env.py
 ```
 
-Con este comando creo `.env` a partir de `.env.example` y genero una `SECRET_KEY` aleatoria. Si ya tengo un `.env`, lo conservo. Nunca subo este archivo ni su clave al repositorio.
+El comando crea `.env` a partir de `.env.example` y genera una `SECRET_KEY` aleatoria. Si ya existe un `.env`, lo conserva. Este archivo y su clave no deben subirse al repositorio.
 
-En `.env.example` documento estas variables:
+Las variables disponibles están documentadas en `.env.example`:
 
-| Variable | Cómo la utilizo |
+| Variable | Configuración |
 | --- | --- |
-| `SECRET_KEY` | Genero una clave propia con el script; no dejo una clave real en el ejemplo. |
-| `DEBUG` | Uso `True` para mi ejecución local. |
-| `ALLOWED_HOSTS` | Uso `127.0.0.1,localhost` para mi servidor local. |
+| `SECRET_KEY` | Clave aleatoria generada por el script; el ejemplo no contiene una clave real. |
+| `DEBUG` | `True` para la ejecución local. |
+| `ALLOWED_HOSTS` | `127.0.0.1,localhost` para el servidor local. |
 
-### 5. Preparo mi base de datos
+### 5. Preparar la base de datos
 
 ```bash
 python manage.py migrate
 ```
 
-Incluyo las migraciones de `posts` y `accounts` en el repositorio. No necesito ejecutar `makemigrations` para instalarlo.
+Las migraciones de `posts` y `accounts` están incluidas en el repositorio. No es necesario ejecutar `makemigrations` para instalar el proyecto.
 
-### 6. Inicio mi servidor
+### 6. Iniciar el servidor
 
 ```bash
 python manage.py runserver
 ```
 
-Abro **http://127.0.0.1:8000/**. Desde **Creo mi cuenta** registro mi usuario y comienzo a publicar. No necesito un superusuario para usar el blog.
+Abrir **http://127.0.0.1:8000/** y seleccionar **Creo mi cuenta** para registrar un usuario y comenzar a publicar. No se necesita un superusuario para usar el blog.
 
-Uso `Ctrl+C` para detener mi servidor.
+Para detener el servidor, presionar `Ctrl+C`.
 
-## Cómo pruebo el proyecto desde cero
+## Prueba del proyecto desde cero
 
-No incluyo `db.sqlite3` ni `media/`: reconstruyo la base con `migrate` y cargo mis imágenes desde la interfaz. Django crea los directorios de media cuando guardo una imagen.
+El repositorio no incluye `db.sqlite3` ni `media/`. La base se reconstruye con `migrate` y las imágenes se cargan desde la interfaz. Django crea los directorios de media al guardar una imagen.
 
-Después de registrar mi cuenta, puedo crear tres entradas de ejemplo. Reemplazo `mi_usuario` por el nombre que elegí:
+Después de registrar una cuenta, se pueden crear tres entradas de ejemplo. Reemplazar `mi_usuario` por el nombre de la cuenta registrada:
 
 ```bash
 python manage.py seed_demo --username mi_usuario
 ```
 
-Genero dos publicaciones con imágenes PNG originales de ejemplo y una sin imagen. Puedo repetir el comando sin duplicar las entradas existentes. No creo usuarios ni contraseñas con este comando. Si elimino una entrada de ejemplo, puedo regenerarla al ejecutarlo de nuevo.
+El comando genera dos publicaciones con imágenes PNG originales de ejemplo y una sin imagen. Puede repetirse sin duplicar las entradas existentes ni sobrescribir sus cambios. No crea usuarios ni contraseñas. Si se elimina una entrada de ejemplo, se puede regenerar ejecutando el comando de nuevo.
 
-Incluyo una guía práctica de preparación de sesiones, un tutorial de Python y una lista de preparación de partidas. Mantengo el script ejecutable en [`examples/indice_campana.py`](examples/indice_campana.py) y mi recurso de mesa en [`examples/plantilla_sesion.md`](examples/plantilla_sesion.md). El comando conserva las entradas existentes; no sobrescribo cambios que haya hecho desde el blog.
+Los artículos incluyen una guía práctica de preparación de sesiones, un tutorial de Python y una lista de preparación de partidas. El script está disponible en [`examples/indice_campana.py`](examples/indice_campana.py) y el recurso de mesa en [`examples/plantilla_sesion.md`](examples/plantilla_sesion.md).
 
-Para generar un índice de mis notas Markdown, ejecuto `python examples/indice_campana.py mi-campana`. Creo primero esa carpeta con mis notas; uso `--actualizar` solo si quiero reemplazar un índice anterior. No modifico las notas originales.
+Para generar un índice de notas Markdown, crear una carpeta llamada `mi-campana`, agregar las notas y ejecutar:
 
-Sigo este recorrido de comprobación:
+```bash
+python examples/indice_campana.py mi-campana
+```
 
-1. Sin iniciar sesión, abro el listado y el detalle de una publicación.
-2. Intento abrir `/publicaciones/nueva/` y compruebo que llego al login.
-3. Registro una cuenta, entro a mi perfil y modifico mi nombre, biografía y avatar.
-4. Creo una publicación con una imagen JPG, PNG, WebP o GIF de hasta 5 MB.
-5. Creo otra publicación sin imagen y compruebo su listado y su detalle.
-6. Edito la primera publicación, reemplazo o quito su imagen y guardo.
-7. Abro la confirmación de eliminación; compruebo que la entrada sigue existiendo hasta confirmar por POST.
-8. Busco una palabra del título, otra del contenido y otra inexistente.
-9. Cierro sesión, ingreso de nuevo y compruebo mis publicaciones.
-10. Registro una segunda cuenta e intento editar o eliminar una entrada de la primera mediante su URL: recibo 404 y la entrada no cambia.
+Agregar `--actualizar` solo para reemplazar un índice anterior. El script no modifica las notas originales.
 
-## Cómo accedo al administrador
+### Recorrido de comprobación manual
 
-Si quiero revisar el panel de Django, creo mi propia cuenta administrativa:
+1. Sin iniciar sesión, abrir el listado y el detalle de una publicación.
+2. Intentar abrir `/publicaciones/nueva/` y comprobar la redirección al login.
+3. Registrar una cuenta, entrar al perfil y modificar el nombre, la biografía y el avatar.
+4. Crear una publicación con una imagen JPG, PNG, WebP o GIF de hasta 5 MB.
+5. Crear otra publicación sin imagen y comprobar su listado y su detalle.
+6. Editar la primera publicación, reemplazar o quitar su imagen y guardar.
+7. Abrir la confirmación de eliminación y comprobar que la entrada sigue existiendo hasta confirmar mediante el formulario POST.
+8. Buscar una palabra del título, otra del contenido y otra inexistente.
+9. Cerrar sesión, ingresar de nuevo y comprobar las publicaciones.
+10. Registrar una segunda cuenta e intentar editar o eliminar una entrada de la primera mediante su URL: debe responder con 404 y conservar la entrada sin cambios.
+
+## Acceso al administrador
+
+Para revisar el panel de Django, crear una cuenta administrativa:
 
 ```bash
 python manage.py createsuperuser
 ```
 
-Luego ingreso a **http://127.0.0.1:8000/admin/** con los datos que acabo de elegir. No publico credenciales en el README.
+Luego ingresar a **http://127.0.0.1:8000/admin/** con las credenciales elegidas. No hay credenciales predeterminadas en el repositorio.
 
-## Cómo ejecuto mis pruebas
+## Pruebas automáticas
+
+Ejecutar desde la carpeta del proyecto, con el entorno virtual activo:
 
 ```bash
 python manage.py check
@@ -147,9 +155,9 @@ python manage.py makemigrations --check --dry-run
 python manage.py test --verbosity 2
 ```
 
-Incluyo 35 pruebas automáticas. Verifico lectura anónima, CRUD, carga/reemplazo/eliminación de imágenes, formularios inválidos y envíos vacíos, límites de tamaño y formato en imágenes y avatares, autoría, CSRF, escape de HTML, slugs únicos, registro, login/logout, redirecciones, perfil/avatar, cambio de contraseña, búsqueda, filtros, paginación y datos de ejemplo. Incluyo casos transaccionales de limpieza: reemplazo, eliminación, rollback, referencias compartidas, borrado en cascada y fallos de almacenamiento. Uso contraseñas ficticias exclusivamente dentro de las bases temporales de prueba; no corresponden a ninguna cuenta real.
+Las 35 pruebas automáticas verifican lectura anónima, CRUD, carga/reemplazo/eliminación de imágenes, formularios inválidos y envíos vacíos, límites de tamaño y formato en imágenes y avatares, autoría, CSRF, escape de HTML, slugs únicos, registro, login/logout, redirecciones, perfil/avatar, cambio de contraseña, búsqueda, filtros, paginación y datos de ejemplo. También cubren casos transaccionales de limpieza: reemplazo, eliminación, rollback, referencias compartidas, borrado en cascada y fallos de almacenamiento. Las contraseñas ficticias se utilizan exclusivamente dentro de las bases temporales de prueba y no corresponden a cuentas reales.
 
-Configuro GitHub Actions para ejecutar los controles y las pruebas con Python 3.12 y 3.13 en cada push o pull request.
+GitHub Actions ejecuta los controles y las pruebas con Python 3.12 y 3.13 en cada push o pull request.
 
 ## Cómo organicé mi código
 
