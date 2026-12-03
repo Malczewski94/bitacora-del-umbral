@@ -1,0 +1,20 @@
+# Excluyo mis archivos locales y los datos de desarrollo.
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+*.sqlite3
+*.sqlite3-*
+media/
+staticfiles/
+.coverage
+htmlcov/
+.pytest_cache/
+.DS_Store
+.vscode/
+.idea/
+*.log
