@@ -1,8 +1,15 @@
 <article class="post-card">
-  <a class="card-image" href="{{ post.get_absolute_url }}" tabindex="-1" aria-hidden="true">
-    {% if post.image %}<img src="{{ post.image.url }}" alt="" loading="lazy">{% else %}<div class="cover cover-{{ post.category }}"><span>◈</span><small>BITÁCORA / {{ post.get_category_display|upper }}</small></div>{% endif %}
-  </a>
-  <div class="card-body"><div class="eyebrow">{{ post.get_category_display }} <span>· {{ post.created_at|date:"d M Y" }}</span></div>
-  <h3><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h3><p>{{ post.content|truncatewords:24 }}</p>
-  <div class="card-bottom"><span>{{ post.author.get_full_name|default:post.author.username }}</span><a href="{{ post.get_absolute_url }}" aria-label="Leo {{ post.title }}">Leo la entrada ↗</a></div></div>
+    <a class="card-image" href="{{ post.get_absolute_url }}" tabindex="-1" aria-hidden="true"> {% if post.image %}<img src="{{ post.image.url }}" alt="" loading="lazy">{% else %}<div class="cover cover-{{ post.category }}"><span>◈</span><small>BITÁCORA / {{ post.get_category_display|upper }}</small></div>{% endif %} </a>
+    <div class="card-body">
+        <div class="eyebrow">
+            {{ post.get_category_display }}
+            <span>· {{ post.created_at|date:"d M Y" }}</span>
+        </div>
+        <h3><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h3>
+        <p>{{ post.content|truncatewords:24 }}</p>
+        <div class="card-bottom">
+            <span>{{ post.author.get_full_name|default:post.author.username }}</span>
+            <a href="{{ post.get_absolute_url }}" aria-label="Leo {{ post.title }}">Leo la entrada ↗</a>
+        </div>
+    </div>
 </article>

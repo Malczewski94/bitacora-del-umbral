@@ -1,33 +1,49 @@
 {% load static %}
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es-AR">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Mi bitácora de juegos de rol, tecnología y recursos para la mesa.">
-  <title>{% block title %}Bitácora del Umbral{% endblock %}</title>
-  <link rel="stylesheet" href="{% static 'css/style.css' %}">
-  <link rel="icon" href="{% static 'favicon.svg' %}" type="image/svg+xml">
-</head>
-<body>
-<a class="skip" href="#contenido">Ir al contenido</a>
-<header class="site-header">
-  <a class="brand" href="{% url 'posts:list' %}" aria-label="Bitácora del Umbral, inicio"><span class="brand-icon" aria-hidden="true">◈</span><span>BITÁCORA<br><strong>DEL UMBRAL</strong></span></a>
-  <nav aria-label="Navegación principal">
-    <a href="{% url 'posts:list' %}">Exploro</a><a href="{% url 'posts:about' %}">Acerca de mí</a>
-    {% if user.is_authenticated %}
-      <a href="{% url 'accounts:profile' %}">Mi perfil</a>
-      <a class="button small" href="{% url 'posts:create' %}">+ Publico</a>
-      <form class="inline" method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="text-button" type="submit">Salgo</button></form>
-    {% else %}
-      <a href="{% url 'accounts:login' %}">Ingreso</a><a class="button small" href="{% url 'accounts:register' %}">Creo mi cuenta ↗</a>
-    {% endif %}
-  </nav>
-</header>
-<main id="contenido">
-  {% if messages %}<div class="messages" role="status">{% for message in messages %}<p class="message {{ message.tags }}">{{ message }}</p>{% endfor %}</div>{% endif %}
-  {% block content %}{% endblock %}
-</main>
-<footer><a class="footer-brand" href="{% url 'posts:list' %}">◈ BITÁCORA DEL UMBRAL</a><p>Exploro mundos. Comparto ideas.</p><span>Mi proyecto en Python + Django · Tonny Malczewski</span></footer>
-</body>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="Mi bitácora sobre juegos de rol y la aplicación de tecnología para preparar, organizar y mejorar mis partidas.">
+        <title>{% block title %}Bitácora del Umbral{% endblock %}</title>
+        <link rel="stylesheet" href="{% static 'css/style.css' %}">
+        <link rel="icon" href="{% static 'favicon.svg' %}" type="image/svg+xml">
+    </head>
+    <body>
+        <a class="skip" href="#contenido">Ir al contenido</a>
+        <header class="site-header">
+            <a class="brand" href="{% url 'posts:list' %}" aria-label="Bitácora del Umbral, inicio"><span class="brand-icon" aria-hidden="true">◈</span><span>BITÁCORA<br><strong>DEL UMBRAL</strong></span></a>
+            <nav aria-label="Navegación principal">
+                <a href="{% url 'posts:list' %}">Exploro</a>
+                <a href="{% url 'posts:about' %}">Acerca de mí</a>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'accounts:profile' %}">Mi perfil</a>
+                    <a class="button small" href="{% url 'posts:create' %}">+ Publico</a>
+                    <form class="inline" method="post" action="{% url 'accounts:logout' %}">
+                        {% csrf_token %}
+                        <button class="text-button" type="submit">Salgo</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'accounts:login' %}">Ingreso</a>
+                    <a class="button small" href="{% url 'accounts:register' %}">Creo mi cuenta ↗</a>
+                {% endif %}
+            </nav>
+        </header>
+        <main id="contenido">
+            {% if messages %}
+                <div class="messages" role="status">
+                    {% for message in messages %}
+                        <p class="message {{ message.tags }}">{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+            {% block content %}
+            {% endblock %}
+        </main>
+        <footer>
+            <a class="footer-brand" href="{% url 'posts:list' %}">◈ BITÁCORA DEL UMBRAL</a>
+            <p>Exploro mundos. Comparto ideas.</p>
+            <span>Mi proyecto en Python + Django · Tonny Malczewski</span>
+        </footer>
+    </body>
 </html>

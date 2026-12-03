@@ -1,1 +1,12 @@
-{% extends 'base.html' %}{% block title %}Entrada no encontrada · Bitácora del Umbral{% endblock %}{% block content %}<section class="form-page"><p class="eyebrow">404 / FUERA DEL MAPA</p><h1>No encontré esta página.</h1><p>La dirección no existe o no tengo permiso para acceder a esta publicación.</p><a class="button" href="{% url 'posts:list' %}">Vuelvo a la bitácora</a></section>{% endblock %}
+{% extends "base.html" %}
+{% block title %}
+    Entrada no encontrada · Bitácora del Umbral
+{% endblock %}
+{% block content %}
+    <section class="form-page">
+        <p class="eyebrow">404 / FUERA DEL MAPA</p>
+        <h1>No encontré esta página.</h1>
+        <p>La dirección no existe o no tengo permiso para acceder a esta publicación.</p>
+        <a class="button" href="{% url 'posts:list' %}">Vuelvo a la bitácora</a>
+    </section>
+{% endblock %}

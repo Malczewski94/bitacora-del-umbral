@@ -1,1 +1,20 @@
-{% extends 'base.html' %}{% block title %}{{ title }} · Bitácora del Umbral{% endblock %}{% block content %}<section class="form-page wide"><p class="eyebrow">MI ESPACIO DE ESCRITURA</p><h1>{{ title }}</h1><p class="muted">Una idea, una experiencia, una herramienta. Mi próxima entrada empieza acá.</p><form method="post" enctype="multipart/form-data" novalidate>{% csrf_token %}{% include 'includes/fields.html' %}<div class="actions"><button class="button" type="submit">{% if post %}Guardo mis cambios{% else %}Publico mi entrada{% endif %}</button><a href="{% if post %}{{ post.get_absolute_url }}{% else %}{% url 'posts:list' %}{% endif %}">Cancelo</a></div></form></section>{% endblock %}
+{% extends "base.html" %}
+{% block title %}
+    {{ title }}
+    · Bitácora del Umbral
+{% endblock %}
+{% block content %}
+    <section class="form-page wide">
+        <p class="eyebrow">MI ESPACIO DE ESCRITURA</p>
+        <h1>{{ title }}</h1>
+        <p class="muted">Una idea, una experiencia, una herramienta. Mi próxima entrada empieza acá.</p>
+        <form method="post" enctype="multipart/form-data" novalidate>
+            {% csrf_token %}
+            {% include "includes/fields.html" %}
+            <div class="actions">
+                <button class="button" type="submit">{% if post %}Guardo mis cambios{% else %}Publico mi entrada{% endif %}</button>
+                <a href="{% if post %}{{ post.get_absolute_url }}{% else %}{% url 'posts:list' %}{% endif %}">Cancelo</a>
+            </div>
+        </form>
+    </section>
+{% endblock %}

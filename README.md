@@ -1,6 +1,6 @@
 # Bitácora del Umbral
 
-Desarrollo un blog de **juegos de rol y tecnología** como proyecto final de Python y Django. Comparto ideas para dirigir partidas, organizar mis notas y explorar herramientas digitales. Implemento todas las operaciones de publicaciones desde la interfaz web, además del panel administrativo.
+Desarrollo un blog sobre **juegos de rol y la aplicación de tecnología para preparar, organizar y mejorar mis partidas**, como proyecto final de Python y Django. Comparto consejos de dirección, recursos de mesa y formas de usar herramientas digitales en mis campañas. Implemento todas las operaciones de publicaciones desde la interfaz web, además del panel administrativo.
 
 ## Qué implementé
 

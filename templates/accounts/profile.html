@@ -1,1 +1,45 @@
-{% extends 'base.html' %}{% block title %}Mi perfil · Bitácora del Umbral{% endblock %}{% block content %}<section class="section"><div class="profile-header">{% if profile.avatar %}<img class="avatar" src="{{ profile.avatar.url }}" alt="Mi imagen de perfil">{% else %}<span class="avatar avatar-empty" aria-label="Sin imagen de perfil">{{ user.username|first|upper }}</span>{% endif %}<div><p class="eyebrow">MI ESPACIO</p><h1>{{ user.get_full_name|default:user.username }}</h1><p class="muted">@{{ user.username }}</p></div></div><div class="profile-bio">{% if profile.bio %}{{ profile.bio|linebreaks }}{% else %}<p>Todavía no escribí mi biografía.</p>{% endif %}</div><div class="actions"><a class="button" href="{% url 'accounts:profile_edit' %}">Edito mi perfil</a><a href="{% url 'accounts:password_change' %}">Cambio mi contraseña</a></div><div class="section-heading"><h2>Mis publicaciones</h2><a href="{% url 'posts:create' %}">+ Escribo una entrada</a></div><div class="post-grid">{% for post in posts %}{% include 'includes/card.html' %}{% empty %}<div class="empty"><h3>Todavía no publiqué una entrada</h3><a class="button" href="{% url 'posts:create' %}">Escribo mi primera historia</a></div>{% endfor %}</div></section>{% endblock %}
+{% extends "base.html" %}
+{% block title %}
+    Mi perfil · Bitácora del Umbral
+{% endblock %}
+{% block content %}
+    <section class="section">
+        <div class="profile-header">
+            {% if profile.avatar %}
+                <img class="avatar" src="{{ profile.avatar.url }}" alt="Mi imagen de perfil">
+            {% else %}
+                <span class="avatar avatar-empty" aria-label="Sin imagen de perfil">{{ user.username|first|upper }}</span>
+            {% endif %}
+            <div>
+                <p class="eyebrow">MI ESPACIO</p>
+                <h1>{{ user.get_full_name|default:user.username }}</h1>
+                <p class="muted">@{{ user.username }}</p>
+            </div>
+        </div>
+        <div class="profile-bio">
+            {% if profile.bio %}
+                {{ profile.bio|linebreaks }}
+            {% else %}
+                <p>Todavía no escribí mi biografía.</p>
+            {% endif %}
+        </div>
+        <div class="actions">
+            <a class="button" href="{% url 'accounts:profile_edit' %}">Edito mi perfil</a>
+            <a href="{% url 'accounts:password_change' %}">Cambio mi contraseña</a>
+        </div>
+        <div class="section-heading">
+            <h2>Mis publicaciones</h2>
+            <a href="{% url 'posts:create' %}">+ Escribo una entrada</a>
+        </div>
+        <div class="post-grid">
+            {% for post in posts %}
+                {% include "includes/card.html" %}
+            {% empty %}
+                <div class="empty">
+                    <h3>Todavía no publiqué una entrada</h3>
+                    <a class="button" href="{% url 'posts:create' %}">Escribo mi primera historia</a>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+{% endblock %}

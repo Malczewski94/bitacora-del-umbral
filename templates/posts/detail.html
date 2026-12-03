@@ -1,3 +1,28 @@
-{% extends 'base.html' %}
-{% block title %}{{ post.title }} · Bitácora del Umbral{% endblock %}
-{% block content %}<article class="article"><a class="back" href="{% url 'posts:list' %}#entradas">← Vuelvo al archivo</a><p class="eyebrow">{{ post.get_category_display }} · {{ post.created_at|date:"d M Y" }}</p><h1>{{ post.title }}</h1><div class="article-meta"><span>Por {{ post.author.get_full_name|default:post.author.username }}</span><span>Actualización: {{ post.updated_at|date:"d/m/Y" }}</span></div>{% if post.image %}<img class="article-cover" src="{{ post.image.url }}" alt="Imagen de {{ post.title }}">{% endif %}<div class="prose">{{ post.content|linebreaks }}</div>{% if user == post.author %}<div class="actions"><a class="button" href="{% url 'posts:update' post.slug %}">Edito mi publicación</a><a class="button secondary" href="{% url 'posts:delete' post.slug %}">Elimino mi publicación</a></div>{% endif %}</article>{% endblock %}
+{% extends "base.html" %}
+{% block title %}
+    {{ post.title }}
+    · Bitácora del Umbral
+{% endblock %}
+{% block content %}
+    <article class="article">
+        <a class="back" href="{% url 'posts:list' %}#entradas">← Vuelvo al archivo</a>
+        <p class="eyebrow">{{ post.get_category_display }} · {{ post.created_at|date:"d M Y" }}</p>
+        <h1>{{ post.title }}</h1>
+        <div class="article-meta">
+            <span>Por {{ post.author.get_full_name|default:post.author.username }}</span>
+            <span>Actualización: {{ post.updated_at|date:"d/m/Y" }}</span>
+        </div>
+        {% if post.image %}
+            <img class="article-cover" src="{{ post.image.url }}" alt="Imagen de {{ post.title }}">
+        {% endif %}
+        <div class="prose">
+            {{ post.content|linebreaks }}
+        </div>
+        {% if user == post.author %}
+            <div class="actions">
+                <a class="button" href="{% url 'posts:update' post.slug %}">Edito mi publicación</a>
+                <a class="button secondary" href="{% url 'posts:delete' post.slug %}">Elimino mi publicación</a>
+            </div>
+        {% endif %}
+    </article>
+{% endblock %}
