@@ -149,7 +149,9 @@ python manage.py makemigrations --check --dry-run
 python manage.py test --verbosity 2
 ```
 
-Las 35 pruebas automáticas verifican lectura anónima, CRUD, carga/reemplazo/eliminación de imágenes, formularios inválidos y envíos vacíos, límites de tamaño y formato en imágenes y avatares, autoría, CSRF, escape de HTML, slugs únicos, registro, login/logout, redirecciones, perfil/avatar, cambio de contraseña, búsqueda, filtros, paginación y datos de ejemplo. También cubren casos transaccionales de limpieza: reemplazo, eliminación, rollback, referencias compartidas, borrado en cascada y fallos de almacenamiento. Las contraseñas ficticias se utilizan exclusivamente dentro de las bases temporales de prueba y no corresponden a cuentas reales.
+Las 37 pruebas automáticas verifican lectura anónima, CRUD, carga/reemplazo/eliminación de imágenes, formularios inválidos y envíos vacíos, límites de tamaño y formato en imágenes y avatares, autoría, CSRF, escape de HTML, slugs únicos, registro, login/logout, redirecciones, perfil/avatar, cambio de contraseña, búsqueda, filtros, paginación y datos de ejemplo. También cubren casos transaccionales de limpieza: reemplazo, eliminación, rollback, referencias compartidas, borrado en cascada y fallos de almacenamiento. Las contraseñas ficticias se utilizan exclusivamente dentro de las bases temporales de prueba y no corresponden a cuentas reales.
+
+Las pruebas del administrador comprueban el ingreso y cierre de sesión del superusuario, el CRUD desde el panel, la creación de su perfil y el rechazo de visitantes y cuentas sin permisos de administración.
 
 GitHub Actions ejecuta los controles y las pruebas con Python 3.12 y 3.13 en cada push o pull request.
 
@@ -199,10 +201,12 @@ El 3 de diciembre de 2026 comprobé mi proyecto con Python 3.12.16 y las depende
 
 - Instalé las dependencias en un entorno virtual nuevo desde una copia limpia del repositorio.
 - Generé `.env`, apliqué todas las migraciones y comprobé que no quedan cambios de modelos sin migración.
-- Ejecuté las 35 pruebas automáticas y obtuve un resultado satisfactorio.
+- Ejecuté las 37 pruebas automáticas y obtuve un resultado satisfactorio.
 - Inicié `runserver` y comprobé respuestas HTTP 200 para la portada, mi CSS, el favicon y las dos imágenes de ejemplo.
 - Revisé que mi historial no incluya `.env`, la base SQLite, imágenes cargadas, entornos virtuales ni cachés de Python.
 
 Ejecuto mis comprobaciones de GitHub Actions con Python 3.12 y 3.13; mi validación local corresponde a Python 3.12.
 
-En esta revisión no pude completar la inspección visual en escritorio y móvil: el navegador disponible no permite abrir los archivos locales. No incluyo capturas ni presento esa comprobación como realizada.
+Revisé visualmente la vista HTML de lectura. Esa copia permite revisar el diseño, pero no crear cuentas ni guardar publicaciones: para probar esas funciones es necesario ejecutar Django siguiendo las instrucciones de instalación.
+
+En la comprobación final validé también el acceso del superusuario mediante HTTP real, los listados del administrador, su perfil en el blog, la publicación web, la lectura anónima sin imagen, la búsqueda, el cierre de sesión y el rechazo de una cuenta normal en el administrador. Usé una base temporal y credenciales de prueba que no incluyo en el repositorio.
