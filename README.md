@@ -183,3 +183,15 @@ Registro mi progreso en commits separados: inicio la configuración, implemento 
 Soy **Tonny Malczewski**. Desarrollo este proyecto como mi entrega final del curso de Python.
 
 Mi perfil de GitHub: [Malczewski94](https://github.com/Malczewski94).
+
+## Qué verifiqué antes de publicar
+
+El 3 de diciembre de 2026 comprobé mi proyecto con Python 3.12.16 y las dependencias fijadas en `requirements.txt`:
+
+- Instalé las dependencias en un entorno virtual nuevo desde una copia limpia del repositorio.
+- Generé `.env`, apliqué todas las migraciones y comprobé que no quedan cambios de modelos sin migración.
+- Ejecuté las 20 pruebas automáticas y obtuve un resultado satisfactorio.
+- Inicié `runserver` y comprobé respuestas HTTP 200 para la portada, mi CSS, el favicon y las dos imágenes de ejemplo.
+- Revisé que mi historial no incluya `.env`, la base SQLite, imágenes cargadas, entornos virtuales ni cachés de Python.
+
+Dejo la ejecución con Python 3.13 cubierta por la configuración de GitHub Actions; mi validación local corresponde a Python 3.12.
